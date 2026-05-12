@@ -131,6 +131,27 @@ export function parseProblem(
     });
   }
 
+  // Validate layer4_explanation - optional để vẫn tương thích schema cũ
+  if (obj.layer4_explanation !== undefined) {
+    if (!obj.layer4_explanation || typeof obj.layer4_explanation !== "object") {
+      errors.push({
+        field: "layer4_explanation",
+        message: "Nếu có, layer4_explanation phải là object.",
+      });
+    } else {
+      const explanation = obj.layer4_explanation as Record<string, unknown>;
+      if (
+        typeof explanation.detailed_text !== "string" ||
+        !explanation.detailed_text.trim()
+      ) {
+        errors.push({
+          field: "layer4_explanation.detailed_text",
+          message: "Nếu có layer4_explanation, detailed_text phải là chuỗi không rỗng.",
+        });
+      }
+    }
+  }
+
   if (errors.length > 0) return { errors };
 
   return { data: obj as unknown as InterviewProblem };

@@ -31,4 +31,8 @@ export const SAMPLE_PROBLEM: InterviewProblem = {
       { from: "worker", to: "warehouse" },
     ],
   },
+  layer4_explanation: {
+    detailed_text:
+      "Luồng đúng bắt đầu từ Client vì đây là điểm vào của người dùng. Request được đẩy qua CDN để tận dụng cache ở edge cho các short link phổ biến, sau đó mới đi tới Load Balancer để phân phối vào API Server. API Server là trung tâm xử lý nghiệp vụ: trước tiên kiểm tra Redis Cache để lấy nhanh mapping shortCode sang longURL, nếu chưa có thì truy vấn PostgreSQL để đảm bảo dữ liệu bền vững. Song song với luồng resolve chính, API Server cũng đẩy event click vào Analytics Queue để không làm chậm request redirect. Worker sẽ tiêu thụ queue và ghi dữ liệu thống kê sang Data Warehouse để phục vụ phân tích dài hạn. Cách tách queue và worker ra khỏi luồng chính giúp hệ thống vừa phản hồi nhanh vừa vẫn thu thập được analytics đầy đủ.",
+  },
 };

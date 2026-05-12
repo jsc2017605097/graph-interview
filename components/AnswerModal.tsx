@@ -90,53 +90,98 @@ export function AnswerModal({ open, problem, onClose }: AnswerModalProps) {
           </button>
         </div>
 
-        <div style={{ flex: 1, position: "relative", minHeight: 0 }}>
-          <div
-            style={{
-              position: "absolute",
-              top: 12,
-              left: 12,
-              zIndex: 10,
-              padding: "6px 10px",
-              borderRadius: 8,
-              background: "rgba(74, 222, 128, 0.12)",
-              border: "1px solid var(--color-success)",
-              color: "var(--color-success)",
-              fontSize: 12,
-              fontWeight: 600,
-            }}
-          >
-            Read-only · Root viền vàng · Edge xanh = thứ tự đúng
+        <div
+          style={{
+            flex: 1,
+            minHeight: 0,
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1.7fr) minmax(320px, 0.9fr)",
+          }}
+        >
+          <div style={{ position: "relative", minHeight: 0, borderRight: "1px solid var(--color-border)" }}>
+            <div
+              style={{
+                position: "absolute",
+                top: 12,
+                left: 12,
+                zIndex: 10,
+                padding: "6px 10px",
+                borderRadius: 8,
+                background: "rgba(74, 222, 128, 0.12)",
+                border: "1px solid var(--color-success)",
+                color: "var(--color-success)",
+                fontSize: 12,
+                fontWeight: 600,
+              }}
+            >
+              Read-only · Root viền vàng · Edge xanh = thứ tự đúng
+            </div>
+
+            <GraphContext.Provider value={ctxValue}>
+              <ReactFlowProvider>
+                <ReactFlow
+                  nodes={nodes}
+                  edges={edges}
+                  nodeTypes={nodeTypes}
+                  connectionMode={ConnectionMode.Loose}
+                  fitView
+                  fitViewOptions={{ padding: 0.2 }}
+                  nodesDraggable
+                  nodesConnectable={false}
+                  edgesFocusable={false}
+                  elementsSelectable={false}
+                  proOptions={{ hideAttribution: true }}
+                >
+                  <Background gap={24} size={1} color="#1f2a4d" />
+                  <Controls position="bottom-right" showInteractive={false} />
+                  <MiniMap
+                    pannable
+                    zoomable
+                    nodeColor={(n: Node) =>
+                      n.id === problem.layer3_answer.root ? "#facc15" : "#4ade80"
+                    }
+                    maskColor="rgba(11, 16, 32, 0.6)"
+                  />
+                </ReactFlow>
+              </ReactFlowProvider>
+            </GraphContext.Provider>
           </div>
 
-          <GraphContext.Provider value={ctxValue}>
-            <ReactFlowProvider>
-              <ReactFlow
-                nodes={nodes}
-                edges={edges}
-                nodeTypes={nodeTypes}
-                connectionMode={ConnectionMode.Loose}
-                fitView
-                fitViewOptions={{ padding: 0.2 }}
-                nodesDraggable
-                nodesConnectable={false}
-                edgesFocusable={false}
-                elementsSelectable={false}
-                proOptions={{ hideAttribution: true }}
-              >
-                <Background gap={24} size={1} color="#1f2a4d" />
-                <Controls position="bottom-right" showInteractive={false} />
-                <MiniMap
-                  pannable
-                  zoomable
-                  nodeColor={(n: Node) =>
-                    n.id === problem.layer3_answer.root ? "#facc15" : "#4ade80"
-                  }
-                  maskColor="rgba(11, 16, 32, 0.6)"
-                />
-              </ReactFlow>
-            </ReactFlowProvider>
-          </GraphContext.Provider>
+          <aside
+            style={{
+              minHeight: 0,
+              overflow: "auto",
+              padding: 20,
+              background: "rgba(10, 15, 37, 0.75)",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 12,
+                color: "var(--color-muted)",
+                fontWeight: 700,
+                letterSpacing: 0.5,
+                textTransform: "uppercase",
+              }}
+            >
+              Diễn giải chi tiết
+            </div>
+            <h3 style={{ fontSize: 18, fontWeight: 700, marginTop: 8 }}>
+              Lời giải bằng text
+            </h3>
+            <p
+              style={{
+                marginTop: 12,
+                whiteSpace: "pre-wrap",
+                lineHeight: 1.8,
+                color: "var(--color-text)",
+                fontSize: 14,
+              }}
+            >
+              {problem.layer4_explanation?.detailed_text?.trim() ||
+                "Đề bài này chưa có layer4_explanation.detailed_text. Anh có thể import schema mới để xem phần diễn giải chi tiết bên cạnh đáp án đồ thị."}
+            </p>
+          </aside>
         </div>
       </div>
     </div>

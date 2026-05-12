@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Tập hợp các prompt template. Mỗi prompt có 1 category (loại bài luyện).
 // User sẽ chọn category trên UI -> copy prompt -> dán sang ChatGPT/Claude...
-// AI sinh ra JSON theo format 3 tầng -> user import lại vào app.
+// AI sinh ra JSON theo format 4 tầng -> user import lại vào app.
 // ---------------------------------------------------------------------------
 
 export interface PromptTemplate {
@@ -35,6 +35,9 @@ Schema:
     "edges": [                       // các cạnh CÓ HƯỚNG mô tả luồng đi
       { "from": string, "to": string }
     ]
+  },
+  "layer4_explanation": {
+    "detailed_text": string          // diễn giải chi tiết flow, lý do chọn component, và đáp án bằng text
   }
 }
 
@@ -45,6 +48,7 @@ Ràng buộc bắt buộc:
 - Đồ thị phải LIÊN THÔNG khi đi từ root (không có component bị cô lập).
 - Đồ thị có thể là cây hoặc DAG (1 node có thể có nhiều cha), nhưng KHÔNG được có chu trình.
 - Edges thể hiện THỨ TỰ / LUỒNG đi đúng từ đề bài (vd: client -> lb -> api -> db).
+- "layer4_explanation.detailed_text" phải là 1 đoạn text rõ ràng, 3..10 câu, giải thích đáp án theo đúng flow.
 - KHÔNG được dùng ký tự xuống dòng bên trong string của JSON.
 `.trim();
 
@@ -58,7 +62,7 @@ export const PROMPT_TEMPLATES: PromptTemplate[] = [
 
 Hãy tạo NGẪU NHIÊN 1 đề bài thiết kế hệ thống ở mức độ trung bình (vd: rút gọn URL, feed mạng xã hội, hệ thống chat, hệ thống đặt vé, hệ thống chịu tải cao, v.v.).
 
-Sau đó liệt kê các component cần có để giải đề (database, server, cache, queue, proxy, cdn...) và vẽ luồng đi đúng giữa chúng dưới dạng đồ thị có hướng.
+Sau đó liệt kê các component cần có để giải đề, vẽ luồng đi đúng giữa chúng dưới dạng đồ thị có hướng, và viết thêm phần diễn giải chi tiết bằng text cho đáp án.
 
 ${COMMON_FORMAT_RULES}`,
   },
@@ -74,6 +78,7 @@ Hãy tạo NGẪU NHIÊN 1 tình huống bug thực tế (vd: API trả về 500
 - layer1_problem: mô tả tình huống bug.
 - layer2_components: các "điểm kiểm tra" / thành phần liên quan cần soi (log của service, metric DB, config LB, message queue, cache...). Dùng "type" gần nhất với bản chất (server / database / queue / monitor / proxy...).
 - layer3_answer: thứ tự debug ĐÚNG nên đi theo, biểu diễn bằng edges có hướng (vd: monitor_alert -> api_log -> db_metric -> slow_query).
+- layer4_explanation: diễn giải bằng text vì sao nên debug theo flow đó và cách kết luận nguyên nhân.
 
 ${COMMON_FORMAT_RULES}`,
   },
@@ -89,6 +94,7 @@ Hãy tạo NGẪU NHIÊN 1 vấn đề thực tế trong dự án (vd: tối ưu
 - layer1_problem: mô tả vấn đề.
 - layer2_components: các BƯỚC / MODULE cần làm (phân tích, đo metric, tách service, thêm cache, viết migration...). Dùng "type" = "service" hoặc loại gần nhất.
 - layer3_answer: thứ tự thực hiện hợp lý, biểu diễn bằng edges có hướng từ bước đầu tới bước cuối.
+- layer4_explanation: diễn giải bằng text vì sao flow đó là đáp án hợp lý.
 
 ${COMMON_FORMAT_RULES}`,
   },

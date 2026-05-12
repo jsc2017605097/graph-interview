@@ -48,7 +48,8 @@ export function ImportModal({ open, onClose, onImport }: ImportModalProps) {
           <div>
             <h2 style={{ fontSize: 18, fontWeight: 700 }}>Import dữ liệu đề bài</h2>
             <p style={{ fontSize: 13, color: "var(--color-muted)", marginTop: 2 }}>
-              Dán JSON được AI sinh ra (theo format 3 tầng) vào ô bên dưới rồi bấm "Import".
+              Dán JSON được AI sinh ra vào ô bên dưới rồi bấm "Import". Hệ thống hỗ trợ
+              cả schema cũ 3 tầng và schema mới có thêm layer 4 cho lời giải chi tiết.
             </p>
           </div>
           <button className="btn" onClick={onClose}>
@@ -59,7 +60,7 @@ export function ImportModal({ open, onClose, onImport }: ImportModalProps) {
         <div className="modal-body">
           <textarea
             className="code"
-            placeholder='{ "layer1_problem": "...", "layer2_components": [...], "layer3_answer": { "root": "...", "edges": [...] } }'
+            placeholder='{ "layer1_problem": "...", "layer2_components": [...], "layer3_answer": { "root": "...", "edges": [...] }, "layer4_explanation": { "detailed_text": "..." } }'
             value={raw}
             onChange={(e) => setRaw(e.target.value)}
           />

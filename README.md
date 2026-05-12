@@ -6,10 +6,11 @@ Phù hợp luyện: **thiết kế hệ thống**, **giải quyết vấn đề*
 ## Ý tưởng
 
 - Input vẫn đến từ AI ngoài (ChatGPT / Claude / Google AI Studio…).
-- Webapp cung cấp 1 **prompt template** theo rule 3 tầng:
+- Webapp cung cấp 1 **prompt template** theo rule 4 tầng:
   - **Tầng 1** — Đề bài (string).
   - **Tầng 2** — Danh sách component (`id`, `name`, `type`, `description`).
   - **Tầng 3** — Đáp án dạng đồ thị có hướng (`root` + `edges`).
+  - **Tầng 4** — Diễn giải chi tiết đáp án bằng text (`layer4_explanation.detailed_text`).
 - User copy prompt → mang ra AI → lấy JSON → import lại vào webapp.
 - Webapp render component thành các **node hình chữ nhật, vị trí random**.
 - User chọn **root** (★ trên node), **kéo thả nối** các node thành đồ thị.
@@ -45,7 +46,8 @@ Mở [http://localhost:3000](http://localhost:3000).
 7. Lỡ kéo sai? **Ctrl+Z** (undo) / **Ctrl+Y** hoặc **Ctrl+Shift+Z** (redo). Hoặc bấm nút **↶ Undo / ↷ Redo** trên header. History lưu 50 bước gần nhất, bao gồm: tạo edge, xoá edge, đổi root.
 8. Bấm **Chấm điểm** → kết quả hiện bảng điểm bên phải, edge đúng tô **xanh lá**, edge thừa tô **đỏ đứt**.
 9. Bấm **Xem đáp án** (header hoặc trong panel điểm) → modal hiển thị thiết kế đúng đã layout theo từng tầng (root trên, các bước phía dưới).
-10. Bấm **Reset canvas** để xoá edge & root, random lại vị trí. Bấm **Xoá đề** để xoá hẳn đề.
+10. Trong modal này, bên phải có thêm phần **diễn giải chi tiết bằng text** để đọc flow và lời giải đầy đủ.
+11. Bấm **Reset canvas** để xoá edge & root, random lại vị trí. Bấm **Xoá đề** để xoá hẳn đề.
 
 ## Schema JSON đầy đủ
 
@@ -63,6 +65,9 @@ Mở [http://localhost:3000](http://localhost:3000).
   "layer3_answer": {
     "root": "client",
     "edges": [{ "from": "client", "to": "lb" }]
+  },
+  "layer4_explanation": {
+    "detailed_text": "Client đi vào Load Balancer trước khi tới API Server..."
   }
 }
 ```
@@ -71,6 +76,8 @@ Mở [http://localhost:3000](http://localhost:3000).
 - `root` phải là 1 id có trong `layer2_components`.
 - `edges.from` và `edges.to` phải là id có trong `layer2_components`.
 - Đồ thị có thể là cây hoặc DAG, **không được có chu trình**, không self-loop.
+- `layer4_explanation` là layer mở rộng để chứa lời giải chi tiết, hiện tại dùng field `detailed_text`.
+- App vẫn hỗ trợ import dữ liệu cũ chỉ có 3 tầng để giữ tương thích ngược.
 
 ## Cấu trúc thư mục
 
