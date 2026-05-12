@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+dist/
+*.log
+.env*
+.DS_Store
+.vscode/
+.idea/
+next-env.d.ts

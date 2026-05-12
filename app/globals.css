@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
+
+@theme {
+  --color-bg: #0b1020;
+  --color-panel: #121830;
+  --color-panel-2: #1a2244;
+  --color-border: #2a3360;
+  --color-text: #e6e9f5;
+  --color-muted: #9aa3c7;
+  --color-accent: #6c8cff;
+  --color-success: #4ade80;
+  --color-warn: #f59e0b;
+  --color-danger: #ef4444;
+}
+
+html,
+body,
+#__next {
+  height: 100%;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+}
+
+/* ---------- React Flow overrides ---------- */
+.react-flow__renderer {
+  background:
+    radial-gradient(1200px 600px at 20% 0%, rgba(108, 140, 255, 0.08), transparent 60%),
+    radial-gradient(1000px 500px at 80% 100%, rgba(74, 222, 128, 0.06), transparent 60%),
+    var(--color-bg);
+}
+
+.react-flow__background {
+  --xy-background-color: var(--color-bg) !important;
+}
+
+.react-flow__controls {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.react-flow__controls button {
+  background: var(--color-panel);
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.react-flow__controls button:hover {
+  background: var(--color-panel-2);
+}
+
+.react-flow__minimap {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.react-flow__edge-path {
+  stroke: #8aa0ff;
+  stroke-width: 2;
+}
+
+.react-flow__edge.edge-correct .react-flow__edge-path {
+  stroke: var(--color-success);
+  stroke-width: 3;
+}
+
+.react-flow__edge.edge-extra .react-flow__edge-path {
+  stroke: var(--color-danger);
+  stroke-width: 3;
+  stroke-dasharray: 6 4;
+}
+
+.react-flow__edge.edge-missing .react-flow__edge-path {
+  stroke: var(--color-warn);
+  stroke-width: 3;
+  stroke-dasharray: 4 4;
+  opacity: 0.7;
+}
+
+/* ---------- Tiny utility classes ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-panel);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btn:hover {
+  background: var(--color-panel-2);
+  border-color: var(--color-accent);
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: white;
+  border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+  background: #5471e8;
+  border-color: #5471e8;
+}
+
+.btn-danger {
+  background: var(--color-danger);
+  color: white;
+  border-color: var(--color-danger);
+}
+
+.btn-success {
+  background: var(--color-success);
+  color: #052e16;
+  border-color: var(--color-success);
+  font-weight: 600;
+}
+
+.panel {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 1rem;
+}
+
+.modal {
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  width: min(880px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal-body {
+  padding: 1.25rem;
+  overflow: auto;
+  flex: 1;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+textarea.code {
+  width: 100%;
+  min-height: 280px;
+  background: #0a0f25;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+pre.code {
+  background: #0a0f25;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 50vh;
+  overflow: auto;
+}
